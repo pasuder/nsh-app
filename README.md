@@ -12,7 +12,7 @@ Neural network app with shell and batch processing mode.
 
 ## Requirements
 
-* `python` with `pip` and `virtualenv`
+* `python` 3 with `pip` and `virtualenv`
 
 ## How to deploy
 

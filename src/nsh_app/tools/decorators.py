@@ -1,6 +1,7 @@
 __author__ = 'paoolo'
 
 import re
+from functools import reduce
 
 
 def pretty_print(inner_func):

@@ -1,10 +1,10 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
 try:
     from setuptools import setup
 except ImportError:
-    print 'No setuptools installed, use distutils'
+    print('No setuptools installed, use distutils')
     from distutils.core import setup
 
 with open('requirements.txt') as f:
@@ -44,7 +44,7 @@ setup(
         install_requires=required,
         version='1.0',
         description='Neural network app',
-        author=u'Paweł Suder',
+        author='Paweł Suder',
         author_email='pawel@suder.info',
         url='http://github.com/SuderPawel/nsh-app',
         download_url='http://github.com/SuderPawel/nsh-app',
@@ -52,7 +52,7 @@ setup(
             'skeleton'
         ],
         classifiers=[
-            'Programming Language :: Python',
+            'Programming Language :: Python :: 3',
             'Development Status :: 4 - Beta',
             'Environment :: Other Environment',
             'Intended Audience :: Developers',

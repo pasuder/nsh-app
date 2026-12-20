@@ -9,10 +9,10 @@ from nsh_app.tools.function import normalize
 def train_competitive(network, signals, targets, iterations, kohonen_learning_rate, grossberg_learning_rate):
     trainer_kohonen = instar(kohonen_learning_rate)
     trainer_grossberg = outstar(grossberg_learning_rate)
-    signals = map(lambda signal: normalize(signal), signals)
-    signals_excepted_values = zip(signals, targets)
+    signals = [normalize(signal) for signal in signals]
+    signals_excepted_values = list(zip(signals, targets))
 
-    for iteration in xrange(iterations):
+    for iteration in range(iterations):
         random.shuffle(signals_excepted_values)
         for signal, excepted in signals_excepted_values:
             winners_indexes = network[0].get_winners_indexes(signal)
@@ -27,10 +27,10 @@ def train_neighborhood(network, signals, targets, iterations, kohonen_learning_r
                        measurement, neighborhood_radius):
     trainer_kohonen = neighborhood(kohonen_learning_rate, measurement, neighborhood_radius)
     trainer_grossberg = outstar(grossberg_learning_rate)
-    signals = map(lambda signal: normalize(signal), signals)
-    signals_excepted_values = zip(signals, targets)
+    signals = [normalize(signal) for signal in signals]
+    signals_excepted_values = list(zip(signals, targets))
 
-    for iteration in xrange(iterations):
+    for iteration in range(iterations):
         random.shuffle(signals_excepted_values)
         for signal, excepted in signals_excepted_values:
             winners_indexes = network[0].get_winners_indexes(signal)

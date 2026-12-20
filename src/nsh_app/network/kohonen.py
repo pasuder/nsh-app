@@ -1,12 +1,12 @@
 __author__ = 'paoolo'
 
 from nsh_app.trainer import kohonen
-from network import Network, Layer, Neuron
+from .network import Network, Layer, Neuron
 
 
 class Kohonen(Network):
     def __init__(self, kohonen_func=None, inputs=1, width=1, height=1, output_layers=None):
-        if height is 1:
+        if height == 1:
             # create 1-dimensional Kohonen output layer
             kohonen_layer = [Neuron(activation_func=kohonen_func, weights=[1.0] * inputs, location=[x])
                              for x in range(0, width)]

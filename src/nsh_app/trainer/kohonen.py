@@ -8,9 +8,9 @@ from nsh_app.tools.function import normalize
 
 def train_competitive(network, signals, iterations, learning_rate):
     trainer = instar(learning_rate)
-    signals = map(lambda signal: normalize(signal), signals)
+    signals = [normalize(signal) for signal in signals]
 
-    for iteration in xrange(iterations):
+    for iteration in range(iterations):
         random.shuffle(signals)
         for signal in signals:
             winner = network[0].get_winners(signal)[0]
@@ -19,9 +19,9 @@ def train_competitive(network, signals, iterations, learning_rate):
 
 def train_neighborhood(network, signals, iterations, learning_rate, measurement, neighborhood_radius):
     trainer = neighborhood(learning_rate, measurement, neighborhood_radius)
-    signals = map(lambda signal: normalize(signal), signals)
+    signals = [normalize(signal) for signal in signals]
 
-    for iteration in xrange(iterations):
+    for iteration in range(iterations):
         random.shuffle(signals)
         for signal in signals:
             winner = network[0].get_winners(signal)[0]

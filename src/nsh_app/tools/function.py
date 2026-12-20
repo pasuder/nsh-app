@@ -1,6 +1,7 @@
 __author__ = 'paoolo'
 
 import math
+from functools import reduce
 
 
 class Function(object):
@@ -18,7 +19,7 @@ class Function(object):
 
 def normalize(values):
     divisor = math.sqrt(reduce(lambda acc, val: acc + math.pow(val, 2), values))
-    return map(lambda value: value / divisor, values)
+    return [value / divisor for value in values]
 
 
 get_indent = lambda indent: ('\t' * indent) + '[\n'
