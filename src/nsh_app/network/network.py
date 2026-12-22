@@ -5,6 +5,7 @@ import random
 
 from nsh_app.function.activation import linear
 from nsh_app.tools import decorators
+from functools import reduce
 
 
 class Neuron(object):
@@ -23,9 +24,9 @@ class Neuron(object):
                        (location: None)
         """
         self.activation_func = activation_func
-        self.weights = [1.0] if not weights else map(lambda val: float(val), weights)
+        self.weights = [1.0] if not weights else [float(val) for val in weights]
         self.bias = float(bias)
-        self.location = [0] if not location else map(lambda val: int(val), location)
+        self.location = [0] if not location else [int(val) for val in location]
 
     def compute(self, values=None):
         """
@@ -36,7 +37,7 @@ class Neuron(object):
                        (default: [1.0])
         """
         values = [1] * len(self.weights) if values is None else values
-        summed = math.fsum(map(lambda entry: entry[0] * entry[1], zip(values, self.weights))) - self.bias
+        summed = math.fsum([entry[0] * entry[1] for entry in zip(values, self.weights)]) - self.bias
         return self.activation_func(summed)
 
     def init(self, min_value=0.0, max_value=1.0):
@@ -49,7 +50,7 @@ class Neuron(object):
         max_value   -- maximum value of range
                        (default: 1.0)
         """
-        self.weights = [random.random() * (max_value - min_value) + min_value for _ in xrange(len(self.weights))]
+        self.weights = [random.random() * (max_value - min_value) + min_value for _ in range(len(self.weights))]
 
     def init_bias(self, min_value=0.0, max_value=1.0):
         """
@@ -117,7 +118,7 @@ class Layer(object):
         values      -- one dimensional sequence of values
                        (default: None)
         """
-        return map(lambda n: n.compute(values), self.neurons)
+        return [n.compute(values) for n in self.neurons]
 
     def init(self, min_value=0.0, max_value=1.0):
         """
@@ -129,7 +130,7 @@ class Layer(object):
         max_value   -- maximum value of range
                        (default: 1.0)
         """
-        map(lambda neuron: neuron.init(min_value, max_value), self.neurons)
+        list(map(lambda neuron: neuron.init(min_value, max_value), self.neurons))
 
     def init_bias(self, min_value=0.0, max_value=1.0):
         """
@@ -141,19 +142,19 @@ class Layer(object):
         max_value   -- maximum value of range
                        (default: 1.0)
         """
-        map(lambda neuron: neuron.init_bias(min_value, max_value), self.neurons)
+        list(map(lambda neuron: neuron.init_bias(min_value, max_value), self.neurons))
 
     def zero(self):
         """
         Make weights of layer neurons zero.
         """
-        map(lambda neuron: neuron.zero(), self.neurons)
+        list(map(lambda neuron: neuron.zero(), self.neurons))
 
     def zero_bias(self):
         """
         Make bias of layer neurons zero.
         """
-        map(lambda neuron: neuron.zero_bias(), self.neurons)
+        list(map(lambda neuron: neuron.zero_bias(), self.neurons))
 
     def get_winners_indexes(self, traits):
         """
@@ -172,7 +173,8 @@ class Layer(object):
         Keyword arguments:
         traits      -- traits vector
         """
-        return map(lambda index: self.neurons[index], self.get_winners_indexes(traits) if indexes is None else indexes)
+        indexes = self.get_winners_indexes(traits) if indexes is None else indexes
+        return [self.neurons[index] for index in indexes]
 
     @decorators.pretty_print
     def __str__(self):
@@ -221,7 +223,7 @@ class Network(object):
         max_value   -- maximum value of range
                        (default: 1.0)
         """
-        map(lambda layer: layer.init(min_value, max_value), self.layers)
+        list(map(lambda layer: layer.init(min_value, max_value), self.layers))
 
     def init_bias(self, min_value=0.0, max_value=1.0):
         """
@@ -233,19 +235,19 @@ class Network(object):
         max_value   -- maximum value of range
                        (default: 1.0)
         """
-        map(lambda layer: layer.init_bias(min_value, max_value), self.layers)
+        list(map(lambda layer: layer.init_bias(min_value, max_value), self.layers))
 
     def zero(self):
         """
         Make all weights zero.
         """
-        map(lambda layer: layer.zero(), self.layers)
+        list(map(lambda layer: layer.zero(), self.layers))
 
     def zero_bias(self):
         """
         Make all bias zero.
         """
-        map(lambda layer: layer.zero_bias(), self.layers)
+        list(map(lambda layer: layer.zero_bias(), self.layers))
 
     def __str__(self):
         return 'Network{' + reduce(lambda acc, layer: acc + '\n' + str(layer), self.layers, '') + '\n}'

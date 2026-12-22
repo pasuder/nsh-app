@@ -9,31 +9,31 @@ __author__ = 'paoolo'
 
 
 def shell():
-    print 'Neuronal (shell)'
+    print('Neuronal (shell)')
     try:
         sys.stdout.write('nsh> ')
         line = sys.stdin.readline()
         while line is not None:
-            if not re.match("^\s*#+", line):
+            if not re.match(r"^\s*#+", line):
                 interpreter.interpret(line)
             sys.stdout.write('nsh> ')
             line = sys.stdin.readline()
     except KeyboardInterrupt:
-        print ' Ouch...'
-    print 'Bye!'
+        print(' Ouch...')
+    print('Bye!')
 
 
 def batch(source):
-    print 'Neuronal (batch)'
+    print('Neuronal (batch)')
     for line in source:
-        if not re.match("^\s*#+", line):
+        if not re.match(r"^\s*#+", line):
             interpreter.interpret(line)
 
 
 def usage():
-    print 'Usage:\n' \
+    print('Usage:\n' \
           '-h --help\tprint this help\n' \
-          '-f --file\tselect input file'
+          '-f --file\tselect input file')
 
 
 if __name__ == '__main__':
@@ -56,5 +56,5 @@ if __name__ == '__main__':
             batch(source)
 
     except getopt.GetoptError as err:
-        print str(err)
+        print(str(err))
         sys.exit(1)

@@ -2,7 +2,7 @@ __author__ = 'paoolo'
 
 import re
 
-from interpreter import ENVIRONMENT, interpret
+from .interpreter import ENVIRONMENT, interpret
 from nsh_app.network.backpropagation import compute_error_on_network
 from nsh_app.network.counterpropagation import CounterPropagation
 from nsh_app.network.kohonen import Kohonen
@@ -14,11 +14,11 @@ def show_all():
     out = 'List of all elements'
     for key in ENVIRONMENT:
         out += '\n\t' + key
-    print out
+    print(out)
 
 
 def show(name):
-    print ENVIRONMENT[name]
+    print(ENVIRONMENT[name])
 
 
 def load(source):
@@ -28,9 +28,9 @@ def load(source):
             if not re.match(r'^(#.*)?$', line):
                 interpret(line)
         source.close()
-        print 'Loaded.'
+        print('Loaded.')
     except IOError as e:
-        print 'Error during loading file: %s' % e
+        print('Error during loading file: %s' % e)
 
 
 def command_set_func(inner_func):
@@ -40,7 +40,7 @@ def command_set_func(inner_func):
             del kwargs['name']
             ENVIRONMENT[name] = inner_func(kwargs)
         except AttributeError as e:
-            print 'Cannot execute command: %s' % e
+            print('Cannot execute command: %s' % e)
 
     return func
 
@@ -52,7 +52,7 @@ def command_get_func(inner_func):
             del kwargs['name']
             inner_func(ENVIRONMENT[name], kwargs)
         except AttributeError as e:
-            print 'Cannot execute command: %s' % e
+            print('Cannot execute command: %s' % e)
 
     return func
 
@@ -76,9 +76,9 @@ locate = command_get_func(lambda obj, kwargs: obj.locate(**kwargs))
 def compute(**kwargs):
     name = kwargs['name']
     del kwargs['name']
-    print 'Computation of ' + name \
+    print('Computation of ' + name \
           + '\n\tfor values ' + str(kwargs['values']) \
-          + '\n\tis ' + str(ENVIRONMENT[name].compute(**kwargs))
+          + '\n\tis ' + str(ENVIRONMENT[name].compute(**kwargs)))
 
 
 from nsh_app.tools.function import normalize
@@ -91,19 +91,19 @@ def compute_error(**kwargs):
     if isinstance(network, Network):
         kwargs['network'] = network
         error = compute_error_on_network(**kwargs)
-        print 'Error of computation on network ' + name \
+        print('Error of computation on network ' + name \
               + '\n\tfor values ' + str(kwargs['values']) \
-              + '\n\tis ' + str(error)
+              + '\n\tis ' + str(error))
     else:
-        print '"' + name + '" is not a network'
+        print('"' + name + '" is not a network')
 
 
 def compute_normalize(**kwargs):
     name = kwargs['name']
     del kwargs['name']
     kwargs['values'] = normalize(kwargs['values'])
-    print 'Computation of ' + name + '\n\tfor normalized values ' + str(kwargs['values']) + '\n\tis ' + str(
-            ENVIRONMENT[name].compute(**kwargs))
+    print('Computation of ' + name + '\n\tfor normalized values ' + str(kwargs['values']) + '\n\tis ' + str(
+            ENVIRONMENT[name].compute(**kwargs)))
 
 
 def compute_error_normalize(**kwargs):
@@ -114,11 +114,11 @@ def compute_error_normalize(**kwargs):
         kwargs['network'] = network
         kwargs['values'] = normalize(kwargs['values'])
         error = compute_error_on_network(**kwargs)
-        print 'Error of computation on network ' + name \
+        print('Error of computation on network ' + name \
               + '\n\tfor values ' + str(kwargs['values']) \
-              + '\n\tis ' + str(error)
+              + '\n\tis ' + str(error))
     else:
-        print '"' + name + '" is not a network'
+        print('"' + name + '" is not a network')
 
 
 train_c = command_get_func(lambda obj, kwargs: obj.train_competitive(**kwargs))
@@ -141,7 +141,7 @@ def multi_train(inner_func, params):
                     pass
                 inner_func(obj, inner_kwargs)
         except AttributeError:
-            print 'Cannot train network'
+            print('Cannot train network')
 
     return func
 

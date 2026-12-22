@@ -6,7 +6,7 @@ def error_handler(inner_func, error_text, error_type=BaseException):
         try:
             return inner_func(*args, **kwargs)
         except error_type as e:
-            print '%s: %s' % (error_text, e)
+            print('%s: %s' % (error_text, e))
             return None
 
     return func

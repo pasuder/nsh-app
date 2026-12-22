@@ -8,7 +8,7 @@ from nsh_app.tools import function
 
 
 def linear(a=1.0, b=0.0):
-    """
+    r"""
     Return linear activation function.
 
     f(x) = a * x + b
@@ -23,7 +23,7 @@ def linear(a=1.0, b=0.0):
 
 
 def linear_cut():
-    """
+    r"""
     Return partially linear activation function.
 
     f(x) = -1.0, x \in (-inf, -1.0)
@@ -37,7 +37,7 @@ def linear_cut():
 
 
 def threshold_unipolar(a=0.0):
-    """
+    r"""
     Return threshold unipolar activation function.
 
     f(x) = 0.0, x \in (-inf, a)
@@ -52,7 +52,7 @@ def threshold_unipolar(a=0.0):
 
 
 def threshold_bipolar(a=0.0):
-    """
+    r"""
     Return threshold bipolar activation function.
 
     f(x) = -1.0, x \in (-inf, a)
@@ -67,7 +67,7 @@ def threshold_bipolar(a=0.0):
 
 
 def sigmoid_unipolar(beta=1.0):
-    """
+    r"""
     Return sigmoid unipolar activation function.
 
     f(x) = 1.0 / (1.0 + exp(-beta * x) )
@@ -81,7 +81,7 @@ def sigmoid_unipolar(beta=1.0):
 
 
 def sigmoid_bipolar(beta=1.0):
-    """
+    r"""
     Return sigmoid bipolar activation function.
 
     f(x) = (1.0 - exp(-beta * x)) / (1.0 + exp(-beta * x))
@@ -100,7 +100,7 @@ def sigmoid_bipolar(beta=1.0):
 
 
 def gauss(a=1.0, b=1.0, c=1.0):
-    """
+    r"""
     Return Gauss activation function. Arguments must be greater than zero.
 
     f(x) = a * Epsilon - ((x-b)^2 / (2.0 * c^2))
@@ -117,7 +117,7 @@ def gauss(a=1.0, b=1.0, c=1.0):
 
 
 def tanh():
-    """
+    r"""
     Return tanh activation function.
 
     f(x) = tanh(x)
